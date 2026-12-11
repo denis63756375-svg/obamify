@@ -35,8 +35,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
 
       - name: Wrap dist into Capacitor Android app
         run: |
@@ -45,7 +45,7 @@ jobs:
           npx cap init "Obamify" "com.custom.obamify" --web-dir dist
           npx cap add android
 
-      - name: Enable hardware acceleration & build APK
+      - name: Build APK
         run: |
           cd android
           chmod +x gradlew
